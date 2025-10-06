@@ -1,0 +1,35 @@
+<h1>Mon Mini Journal</h1>
+
+<%= link_to "Nouvelle entrée", new_entree_path %>
+
+<hr>
+
+<% @entrees.each do |entree| %>
+  <div style="margin-bottom: 1em;">
+    <h3><%= link_to entree.titre, entree %></h3>
+    <p><strong>Humeur :</strong> 
+      <% case entree.humeur %>
+        <% when "heureux" %> 
+          😄
+        <% when "fatigue" %> 
+          😴
+        <% when "motive" %> 
+          🔥
+        <% when "triste" %> 
+          😢
+        <% when "depressif" %> 
+          😔
+        <% when "colere" %>
+          😡
+        <% else %> 
+          😐
+      <% end %>
+      (<%= entree.humeur %>)
+    </p>
+    <p><%= entree.contenu %></p>
+  </div>
+
+  <hr>
+<% end %>
+
+

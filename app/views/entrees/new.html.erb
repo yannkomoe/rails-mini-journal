@@ -1,0 +1,23 @@
+<h2>Nouvelle Entrée</h2>
+
+<%= form_with model: @entree, local: true do |form| %>
+
+  <p>
+    <%= form.label :titre %><br>
+    <%= form.text_field :titre %>
+  </p>
+
+  <p>
+    <%= form.label :contenu %><br>
+    <%= form.text_area :contenu, rows: 6 %>
+  </p>
+
+  <p>
+    <%= form.label :humeur %><br>
+    <%= form.select :humeur, [["😄 Heureux", "heureux"], ["😴 Fatigué", "fatigue"], ["🔥 Motivé", "motive"],["😔 Dépressif", "depressif"],["😡 Colère", "colere"], ["😢 Triste", "triste"], ["😐 Neutre", "neutre"]] %>
+  </p>
+
+  <%= form.submit "Enregistrer" %>
+<% end %>
+
+<%= link_to "Retour", entrees_path %>

@@ -1,0 +1,31 @@
+<p style="color: green"><%= notice %></p>
+
+<h2><%= @entree.titre %></h2>
+
+<p>
+  <% case @entree.humeur %>
+    <% when "heureux" %>
+      😄
+    <% when "fatigue" %>
+      😴
+    <% when "motive" %>
+      🔥
+    <% when "triste" %>
+      😢
+    <% when "depressif" %>
+      😔
+    <% when "colere" %>
+      😡
+    <% else %>
+      😐
+  <% end %>
+  <strong><%= @entree.humeur%></strong>
+</p>
+
+<p><%= @entree.contenu %></p>
+
+<div>
+<%= link_to "Modifier", edit_entree_path(@entree) %> |
+<%= link_to "Retour", entrees_path %> |
+<%= button_to "Supprimer", @entree, method: :delete %>
+</div>
